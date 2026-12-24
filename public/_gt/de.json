@@ -25,6 +25,13 @@
     ],
     "."
   ],
+  "af43acb6c98b4dd0": [
+    [
+      "project"
+    ],
+    ", Bildschirmaufnahme"
+  ],
+  "faa8361beb9a2362": "Demo anfragen",
   "b817890ae081452c": "Website besuchen",
   "70b5390293006e33": "Rolle",
   "f792bbd7ae75a190": "Jahr",
@@ -85,6 +92,7 @@
   "cf2caea59c4fd632": "Abuja, Nigeria",
   "18c6be235f9c0c98": "Geburtstag",
   "721a30977bf4c183": "4. März",
+  "9a2b39cfd2400d46": "Diese Website ist gebaut mit",
   "392f479ce19538b3": "Eine neue Website",
   "28984f9f450386e9": "Eine Web-App",
   "45f2644abdfbbb39": "Eine bestehende Website verbessern",
@@ -151,5 +159,28 @@
   "1588c8508149aeb7": "Nach Tag filtern",
   "4f113bb0bc732b3d": "Zurücksetzen",
   "1e3cd0279d79d6c7": "Kein Projekt passt zu dieser Suche und diesem Tag.",
-  "19df05d390e2c3ae": "Alle Projekte anzeigen"
+  "19df05d390e2c3ae": "Alle Projekte anzeigen",
+  "37a04bae39c5ad71": [
+    "Ich hätte gern eine Demo von ",
+    [
+      "project"
+    ],
+    "."
+  ],
+  "fc675270e0095ebb": "Diese Zeiten passen mir:",
+  "6179b9eb139b09c2": [
+    "Demo-Anfrage: ",
+    [
+      "project"
+    ]
+  ],
+  "ad33d255b55b3667": "Dieses Projekt hat keinen öffentlichen Link, aber ich kann es Ihnen in einem Videoanruf zeigen. Sagen Sie mir, wann es Ihnen passt.",
+  "9b601fb6767cef84": [
+    "Falls sich nichts öffnet, schreiben Sie an ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ]
 }

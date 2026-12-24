@@ -25,6 +25,13 @@
     ],
     "."
   ],
+  "af43acb6c98b4dd0": [
+    [
+      "project"
+    ],
+    ", screen recording"
+  ],
+  "faa8361beb9a2362": "Ask for a demo",
   "b817890ae081452c": "Visit the site",
   "70b5390293006e33": "Role",
   "f792bbd7ae75a190": "Year",
@@ -85,6 +92,7 @@
   "cf2caea59c4fd632": "Abuja, Nigeria",
   "18c6be235f9c0c98": "Birthday",
   "721a30977bf4c183": "4 March",
+  "9a2b39cfd2400d46": "This site is built with",
   "392f479ce19538b3": "A new website",
   "28984f9f450386e9": "A web app",
   "45f2644abdfbbb39": "Improving a site I already have",
@@ -152,5 +160,28 @@
   "1588c8508149aeb7": "Filter by tag",
   "4f113bb0bc732b3d": "Clear",
   "1e3cd0279d79d6c7": "No project matches that search and tag together.",
-  "19df05d390e2c3ae": "Show all projects"
+  "19df05d390e2c3ae": "Show all projects",
+  "37a04bae39c5ad71": [
+    "I would like a demo of ",
+    [
+      "project"
+    ],
+    "."
+  ],
+  "fc675270e0095ebb": "These times suit me:",
+  "6179b9eb139b09c2": [
+    "Demo request: ",
+    [
+      "project"
+    ]
+  ],
+  "ad33d255b55b3667": "This project has no public link, but I can show it to you on a video call. Tell me when suits you.",
+  "9b601fb6767cef84": [
+    "If nothing opens, write to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ]
 }

@@ -25,6 +25,13 @@
     ],
     "."
   ],
+  "af43acb6c98b4dd0": [
+    [
+      "project"
+    ],
+    ", enregistrement d’écran"
+  ],
+  "faa8361beb9a2362": "Demander une démo",
   "b817890ae081452c": "Voir le site",
   "70b5390293006e33": "Rôle",
   "f792bbd7ae75a190": "Année",
@@ -85,6 +92,7 @@
   "cf2caea59c4fd632": "Abuja, Nigeria",
   "18c6be235f9c0c98": "Anniversaire",
   "721a30977bf4c183": "4 mars",
+  "9a2b39cfd2400d46": "Ce site est fait avec",
   "392f479ce19538b3": "Un nouveau site web",
   "28984f9f450386e9": "Une application web",
   "45f2644abdfbbb39": "Améliorer un site que j’ai déjà",
@@ -152,5 +160,28 @@
   "1588c8508149aeb7": "Filtrer par tag",
   "4f113bb0bc732b3d": "Effacer",
   "1e3cd0279d79d6c7": "Aucun projet ne correspond à la fois à cette recherche et à ce tag.",
-  "19df05d390e2c3ae": "Afficher tous les projets"
+  "19df05d390e2c3ae": "Afficher tous les projets",
+  "37a04bae39c5ad71": [
+    "J’aimerais voir une démo de ",
+    [
+      "project"
+    ],
+    "."
+  ],
+  "fc675270e0095ebb": "Ces créneaux me conviennent :",
+  "6179b9eb139b09c2": [
+    "Demande de démo : ",
+    [
+      "project"
+    ]
+  ],
+  "ad33d255b55b3667": "Ce projet n’a pas de lien public, mais je peux vous le montrer en visio. Dites-moi quand cela vous convient.",
+  "9b601fb6767cef84": [
+    "Si rien ne s’ouvre, écrivez à ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ]
 }

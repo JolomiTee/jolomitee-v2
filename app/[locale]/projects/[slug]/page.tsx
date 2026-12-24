@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import PageTitle, { actionBar } from "@/components/layout/PageTitle";
 import PageMotion from "@/components/motion/PageMotion";
 import TransitionLink from "@/components/motion/TransitionLink";
+import DemoRequest from "@/components/work/DemoRequest";
 import { getFeaturedProjects, getProject, getProjects } from "@/lib/content";
 import { alternates } from "@/lib/site";
 import { translateBlocks, translateOptional } from "@/lib/translate-content";
@@ -65,9 +66,12 @@ export default async function Page({ params }: Props) {
 	// Featured work leads to more featured work; everything else walks the archive.
 	const circle = featured.some((p) => p.slug === slug) ? featured : all;
 	const next = circle[(circle.findIndex((p) => p.slug === slug) + 1) % circle.length];
-	const [summary, body] = await Promise.all([
+	const t = await getGT();
+	const [summary, body, recording, captions] = await Promise.all([
 		translateOptional(project.summary),
 		project.body ? translateBlocks(project.body) : null,
+		translateOptional(project.video?.description ?? null),
+		Promise.all(project.gallery.map((g) => translateOptional(g.caption))),
 	]);
 	const { width, height } = imageSize(project.image);
 	const fact = "flex flex-col gap-0.5 [&_dt]:text-muted [&_dd]:font-semibold";
@@ -75,7 +79,12 @@ export default async function Page({ params }: Props) {
 	return (
 		<PageMotion key={slug}>
 			<PageTitle text={project.name}>
-				{project.link && (
+				{project.access === "demo" && (
+					<a href="#demo" className={actionBar}>
+						<T>Ask for a demo</T>
+					</a>
+				)}
+				{project.access === "live" && project.link && (
 					<a href={project.link} target="_blank" rel="noopener noreferrer" className={actionBar}>
 						<span className="truncate">
 							<T>Visit the site</T> <span dir="ltr">({host(project.link)})</span>
@@ -84,19 +93,36 @@ export default async function Page({ params }: Props) {
 				)}
 			</PageTitle>
 			<article className="frame">
-				<div className="overflow-hidden bg-raised">
-					<Image
-						data-parallax
-						src={urlFor(project.image).url()}
-						alt={project.alt ?? ""}
-						width={width}
-						height={height}
-						loading="eager"
-						fetchPriority="high"
-						sizes="(min-width: 64rem) calc(100vw - 96px), 100vw"
-						className="h-auto w-full"
-					/>
-				</div>
+				{project.video ? (
+					<figure className="bg-ground">
+						{/* The recording has no sound, so its description stands in for captions. */}
+						<video
+							controls
+							playsInline
+							preload="none"
+							src={project.video.url}
+							poster={urlFor(project.image).width(1920).auto("format").url()}
+							aria-label={t`${{ project: project.name }}, screen recording`}
+							style={{ aspectRatio: `${width} / ${height}` }}
+							className="w-full bg-panel"
+						/>
+						{recording && <figcaption className="max-w-[65ch] px-2 py-3 text-muted lg:ps-3">{recording}</figcaption>}
+					</figure>
+				) : (
+					<div className="overflow-hidden bg-raised">
+						<Image
+							data-parallax
+							src={urlFor(project.image).url()}
+							alt={project.alt ?? ""}
+							width={width}
+							height={height}
+							loading="eager"
+							fetchPriority="high"
+							sizes="(min-width: 64rem) calc(100vw - 96px), 100vw"
+							className="h-auto w-full"
+						/>
+					</div>
+				)}
 				<div className="gap-y-12 py-10 max-lg:flex max-lg:flex-col-reverse lg:grid lg:grid-cols-12 lg:py-18">
 					<dl className="flex flex-col gap-6 self-start bg-ground px-2 lg:col-span-4 lg:ps-3 lg:pe-6">
 						{project.role && (
@@ -150,8 +176,8 @@ export default async function Page({ params }: Props) {
 				</div>
 				{project.gallery.length > 0 && (
 					<ul className="grid gap-px pb-18 lg:grid-cols-2">
-						{project.gallery.map((g) => (
-							<li key={g.ref} data-rise>
+						{project.gallery.map((g, i) => (
+							<li key={g.ref} data-rise className="bg-ground">
 								<Image
 									src={urlFor(g.ref).url()}
 									alt={g.alt ?? ""}
@@ -159,10 +185,12 @@ export default async function Page({ params }: Props) {
 									sizes="(min-width: 64rem) 50vw, 100vw"
 									className="h-auto w-full"
 								/>
+								{captions[i] && <p className="max-w-[60ch] px-2 pt-2 pb-6 text-muted lg:px-3">{captions[i]}</p>}
 							</li>
 						))}
 					</ul>
 				)}
+				{project.access === "demo" && <DemoRequest project={project.name} />}
 			</article>
 			{next && next.slug !== slug && (
 				<div className="frame pb-px">

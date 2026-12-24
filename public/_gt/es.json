@@ -25,6 +25,13 @@
     ],
     "."
   ],
+  "af43acb6c98b4dd0": [
+    [
+      "project"
+    ],
+    ", grabación de pantalla"
+  ],
+  "faa8361beb9a2362": "Pedir una demostración",
   "b817890ae081452c": "Visitar el sitio",
   "70b5390293006e33": "Rol",
   "f792bbd7ae75a190": "Año",
@@ -85,6 +92,7 @@
   "cf2caea59c4fd632": "Abuya, Nigeria",
   "18c6be235f9c0c98": "Cumpleaños",
   "721a30977bf4c183": "4 de marzo",
+  "9a2b39cfd2400d46": "Este sitio está hecho con",
   "392f479ce19538b3": "Un sitio web nuevo",
   "28984f9f450386e9": "Una aplicación web",
   "45f2644abdfbbb39": "Mejorar un sitio que ya tengo",
@@ -152,5 +160,28 @@
   "1588c8508149aeb7": "Filtrar por etiqueta",
   "4f113bb0bc732b3d": "Borrar",
   "1e3cd0279d79d6c7": "Ningún proyecto coincide con esa búsqueda y esa etiqueta.",
-  "19df05d390e2c3ae": "Mostrar todos los proyectos"
+  "19df05d390e2c3ae": "Mostrar todos los proyectos",
+  "37a04bae39c5ad71": [
+    "Me gustaría ver una demostración de ",
+    [
+      "project"
+    ],
+    "."
+  ],
+  "fc675270e0095ebb": "Estos horarios me vienen bien:",
+  "6179b9eb139b09c2": [
+    "Solicitud de demostración: ",
+    [
+      "project"
+    ]
+  ],
+  "ad33d255b55b3667": "Este proyecto no tiene enlace público, pero puedo mostrártelo en una videollamada. Dime cuándo te viene bien.",
+  "9b601fb6767cef84": [
+    "Si no se abre nada, escribe a ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ]
 }

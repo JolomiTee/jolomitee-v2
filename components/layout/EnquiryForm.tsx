@@ -2,6 +2,7 @@
 
 import { T, useGT, Var } from "gt-next";
 import { useState } from "react";
+import { emailLink, whatsappLink } from "@/lib/message-links";
 
 const field =
 	"w-full border-b border-panel-muted bg-transparent py-3 text-lead text-panel-fg focus-visible:border-signal focus-visible:outline-none aria-invalid:border-signal";
@@ -38,11 +39,9 @@ export default function EnquiryForm({ email, whatsapp }: { email: string; whatsa
 		const text = [t`Hi Jolomi,`, about, message, name].filter(Boolean).join("\n\n");
 		const via = (event.nativeEvent as SubmitEvent).submitter?.dataset.via === "whatsapp" ? "whatsapp" : "email";
 		if (via === "whatsapp") {
-			window.open(`${whatsapp}${whatsapp.includes("?") ? "&" : "?"}text=${encodeURIComponent(text)}`, "_blank", "noopener");
+			window.open(whatsappLink(whatsapp, text), "_blank", "noopener");
 		} else {
-			const subject = encodeURIComponent(t`Project enquiry from ${{ name }}`);
-			// Email apps expect Windows line endings in a link.
-			window.open(`mailto:${email}?subject=${subject}&body=${encodeURIComponent(text.replace(/\r?\n/g, "\r\n"))}`, "_self");
+			window.open(emailLink(email, t`Project enquiry from ${{ name }}`, text), "_self");
 		}
 		setCopied(false);
 		setReady({ via, text });

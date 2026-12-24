@@ -39,7 +39,10 @@ export interface ProjectDetail extends Project {
 	client: string | null;
 	repo: string | null;
 	body: PortableTextBlock[] | null;
-	gallery: { ref: string; alt: string | null }[];
+	/** How people can see it: a public link, a demo on request, or neither. */
+	access: "live" | "demo" | "none";
+	video: { url: string; description: string | null } | null;
+	gallery: { ref: string; alt: string | null; caption: string | null }[];
 }
 
 export interface Experience {
@@ -98,16 +101,21 @@ export const getFeaturedProjects = cache(async () => {
 });
 
 export const getProject = cache(async (slug: string): Promise<ProjectDetail | null> => {
-	const raw = await sanityFetch<(RawProject & Omit<ProjectDetail, keyof Project>) | null>(
+	const raw = await sanityFetch<(RawProject & Omit<ProjectDetail, keyof Project | "access"> & { access: ProjectDetail["access"] | null }) | null>(
 		groq`*[_type == "projects" && slug.current == $slug && defined(image.asset) && status != "hidden"][0] {
 			${projectFields},
 			role, year, client, body,
 			"repo": repo_link,
-			"gallery": coalesce(gallery[defined(asset)]{ "ref": asset._ref, alt }, [])
+			access,
+			"video": select(defined(video.asset) => { "url": video.asset->url, "description": video.description }),
+			"gallery": coalesce(gallery[defined(asset)]{ "ref": asset._ref, alt, caption }, [])
 		}`,
 		{ slug },
 	);
-	return raw && tidyProject(raw);
+	if (!raw) return null;
+	// Projects saved before this setting existed are live when they have a link.
+	const access = raw.access ?? "live";
+	return { ...tidyProject(raw), access: access === "live" && !raw.link ? "none" : access };
 });
 
 type RawExperience = Omit<Experience, "kind" | "name" | "current"> & {
