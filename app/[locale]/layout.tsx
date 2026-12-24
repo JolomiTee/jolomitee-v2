@@ -59,12 +59,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 			suppressHydrationWarning
 		>
 			<body className="relative isolate">
-				{/* Lets CSS hold the hero back only when scripts are there to bring it in, and only once per visit. */}
-				<script
-					dangerouslySetInnerHTML={{
-						__html: 'document.documentElement.classList.add("js");try{if(sessionStorage.getItem("intro"))document.documentElement.classList.add("intro-seen")}catch{}',
-					}}
-				/>
+				{/* Lets CSS hold the hero back only when scripts are there to bring it in. */}
+				<script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
 				<GTProvider>
 					<ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
 						<SmoothScroll>

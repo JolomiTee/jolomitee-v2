@@ -12,8 +12,9 @@ import { DESKTOP, gsap, MOTION_OK, SplitText, useGSAP } from "@/lib/gsap";
  *   data-rule           hairline that draws from its start edge
  *   data-bar            timeline bar that grows from its start date
  *   data-parallax       image that drifts inside its frame
- *   data-letter         name letter that stretches to its full width
- *   data-column         solid "I" column that grows from the baseline
+ *   data-column         solid "I" column of the name that grows from the baseline
+ *   data-drawer         letters of the name that slide out from behind that column
+ *   data-letter         name letter that sinks as the hero scrolls away
  *
  * Everything starts from the finished layout, so without scripts or with
  * reduced motion the page is simply complete.
@@ -39,31 +40,14 @@ export default function PageMotion({ children, className }: { children: React.Re
 
 				const letters = all("letter");
 				if (letters.length) {
-					// The opening plays once per visit. After that the name is simply there.
-					if (!document.documentElement.classList.contains("intro-seen")) {
-						gsap.set(all("intro"), { opacity: 1, animation: "none" });
-						document.documentElement.classList.add("intro-seen");
-						try {
-							sessionStorage.setItem("intro", "1");
-						} catch {
-							// Storage can be blocked. The opening then plays again on the next load.
-						}
-						// The finished width lives on the cell, which is never animated, so a re-run can't read a half-way value.
-						const width = (_: number, el: HTMLElement) =>
-							getComputedStyle(el.parentElement as HTMLElement).getPropertyValue("--full").trim();
-						const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
-						intro
-							.from(letters, { yPercent: 105, duration: 1.1, stagger: 0.045 })
-							// Changing the font width redraws the glyphs every frame. Phones scale the letters instead.
-							.fromTo(
-								letters,
-								desktop ? { "--stretch": "62%" } : { scaleX: 0.6 },
-								{ ...(desktop ? { "--stretch": width } : { scaleX: 1 }), duration: 1.3, stagger: 0.045, ease: "expo.inOut" },
-								0.15,
-							)
-							.from(all("column"), { scaleY: 0, duration: 1, stagger: 0.12, ease: "expo.inOut" }, 0.35)
-							.from(all("portrait"), { clipPath: "inset(100% 0% 0% 0%)", duration: 1.1, ease: "expo.inOut" }, 0.5);
-					}
+					// From here on the script holds the hero back, not the stylesheet.
+					document.documentElement.classList.add("intro-ready");
+					// The orange columns stand up, then the name slides out from behind them in one move.
+					gsap
+						.timeline({ defaults: { duration: 1.15, ease: "power4.inOut" } })
+						.from(all("column"), { scaleY: 0, duration: 0.6, ease: "expo.out" })
+						.from(all("drawer"), { xPercent: (_, el: HTMLElement) => (el.dataset.drawer === "before" ? 101 : -101) }, 0.15)
+						.from(all("portrait"), { clipPath: "inset(100% 0% 0% 0%)" }, 0.15);
 
 					// Leaving the hero: letters sink back behind their baselines at different speeds.
 					if (desktop) {

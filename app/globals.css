@@ -132,6 +132,15 @@
 	font-weight: 700;
 	user-select: none;
 }
+/* Cuts the letters off at the edge of the "I" while they slide out from behind it. */
+.name-group {
+	flex: none;
+	overflow: clip;
+}
+.name-drawer {
+	display: flex;
+	will-change: transform;
+}
 .name-cell {
 	flex: none;
 	display: flex;
@@ -141,9 +150,8 @@
 }
 .name-letter {
 	display: block;
-	font-stretch: var(--stretch, var(--full));
+	font-stretch: var(--full);
 	letter-spacing: 0;
-	will-change: transform;
 }
 .name-i {
 	flex: none;
@@ -167,7 +175,7 @@
 /* Hidden only while the entry animation is on its way. If scripts never
    arrive, the last keyframe shows the content anyway. */
 @media (prefers-reduced-motion: no-preference) {
-	.js:not(.intro-seen) [data-intro] {
+	.js:not(.intro-ready) [data-intro] {
 		opacity: 0;
 		animation: intro-failsafe 1ms linear 3s forwards;
 	}
