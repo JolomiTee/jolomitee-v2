@@ -41,10 +41,8 @@ async function Group({ title, entries }: { title: React.ReactNode; entries: Expe
 	const t = await getGT();
 	const locale = await getLocale();
 	const now = t`now`;
-	const [descriptions, roles] = await Promise.all([
-		Promise.all(entries.map((e) => translateOptional(e.description))),
-		Promise.all(entries.map((e) => translateOptional(e.role))),
-	]);
+	// Job titles stay as written: machine translations of them are clumsy and guess a gender.
+	const descriptions = await Promise.all(entries.map((e) => translateOptional(e.description)));
 	return (
 		<section className="frame">
 			<div className="border-rule pt-12 lg:grid lg:grid-cols-12 lg:border-b lg:py-14">
@@ -64,7 +62,7 @@ async function Group({ title, entries }: { title: React.ReactNode; entries: Expe
 										e.name
 									)}
 								</h3>
-								{roles[i] && <p className="font-medium">{roles[i]}</p>}
+								{e.role && <p lang="en" dir="auto" className="font-medium">{e.role}</p>}
 							</div>
 							<p className="font-mono text-label lg:col-span-3 lg:ps-3 lg:pt-1">
 								{t`${{ start: monthYear(e.start, locale) }} to ${{ end: e.end ? monthYear(e.end, locale) : now }}`}

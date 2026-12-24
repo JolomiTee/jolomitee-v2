@@ -104,7 +104,7 @@ export default async function Page({ params }: Props) {
 								<dt>
 									<T context="Job role on a project">Role</T>
 								</dt>
-								<dd>{await translateOptional(project.role)}</dd>
+								<dd lang="en" dir="auto">{project.role}</dd>
 							</div>
 						)}
 						{project.year && (
