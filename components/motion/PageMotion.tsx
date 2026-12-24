@@ -40,14 +40,15 @@ export default function PageMotion({ children, className }: { children: React.Re
 
 				const letters = all("letter");
 				if (letters.length) {
-					// From here on the script holds the hero back, not the stylesheet.
-					document.documentElement.classList.add("intro-ready");
 					// The orange columns stand up, then the name slides out from behind them in one move.
+					// Not lazy: the starting positions must be in place before the next paint, or the finished name flashes.
 					gsap
-						.timeline({ defaults: { duration: 1.15, ease: "power4.inOut" } })
+						.timeline({ defaults: { duration: 1.15, ease: "power4.inOut", lazy: false } })
 						.from(all("column"), { scaleY: 0, duration: 0.6, ease: "expo.out" })
 						.from(all("drawer"), { xPercent: (_, el: HTMLElement) => (el.dataset.drawer === "before" ? 101 : -101) }, 0.15)
 						.from(all("portrait"), { clipPath: "inset(100% 0% 0% 0%)" }, 0.15);
+					// From here on the script holds the hero back, not the stylesheet.
+					document.documentElement.classList.add("intro-ready");
 
 					// Leaving the hero: letters sink back behind their baselines at different speeds.
 					if (desktop) {
