@@ -6,6 +6,16 @@ import EnquiryForm from "./EnquiryForm";
 const row = "flex min-h-16 items-center border-t border-panel-seam hover:text-signal";
 const external = { target: "_blank", rel: "noopener noreferrer" };
 
+/** Logos are one-colour shapes, tinted with the text colour. `ratio` is width over height. */
+const BUILT_WITH = [
+	{ name: "Next.js", href: "https://nextjs.org", logo: "nextjs.svg", ratio: 1 },
+	{ name: "Sanity", href: "https://www.sanity.io", logo: "sanity.svg", ratio: 1.21 },
+	{ name: "Tailwind CSS", href: "https://tailwindcss.com", logo: "tailwind-css.svg", ratio: 1.67 },
+	{ name: "GSAP", href: "https://gsap.com", logo: "gsap.svg", ratio: 2.72, wordmark: true },
+	{ name: "General Translation", href: "https://generaltranslation.com", logo: "general-translation.webp", ratio: 1.58 },
+	{ name: "Vercel", href: "https://vercel.com", logo: "vercel.svg", ratio: 1.15 },
+];
+
 /** Closes every page with both paths: hiring, and a project. */
 export default async function Contact() {
 	const contact = await getSiteSettings();
@@ -85,6 +95,26 @@ export default async function Contact() {
 						</dd>
 					</div>
 				</dl>
+				<div className="flex flex-col gap-x-6 gap-y-1 border-t border-panel-seam px-3 py-5 lg:flex-row lg:items-center lg:px-6">
+					<h2 className="text-panel-muted">
+						<T>This site is built with</T>
+					</h2>
+					<ul className="flex flex-wrap items-center gap-x-6 font-mono text-label">
+						{BUILT_WITH.map(({ name, href, logo, ratio, wordmark }) => (
+							<li key={name}>
+								<a href={href} {...external} className="flex min-h-9 items-center gap-2 hover:text-signal hover:underline">
+									<span
+										aria-hidden
+										className="h-4 shrink-0 bg-current forced-color-adjust-none"
+										style={{ aspectRatio: ratio, mask: `url(/logos/${logo}) center / contain no-repeat` }}
+									/>
+									{/* The GSAP logo already spells the name. */}
+									<span className={wordmark ? "sr-only" : undefined}>{name}</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
 			</PageMotion>
 		</footer>
 	);
