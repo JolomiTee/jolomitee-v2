@@ -39,22 +39,31 @@ export default function PageMotion({ children, className }: { children: React.Re
 
 				const letters = all("letter");
 				if (letters.length) {
-					gsap.set(all("intro"), { opacity: 1, animation: "none" });
-					// The finished width lives on the cell, which is never animated, so a re-run can't read a half-way value.
-					const width = (_: number, el: HTMLElement) =>
-						getComputedStyle(el.parentElement as HTMLElement).getPropertyValue("--full").trim();
-					const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
-					intro
-						.from(letters, { yPercent: 105, duration: 1.1, stagger: 0.045 })
-						// Changing the font width redraws the glyphs every frame. Phones scale the letters instead.
-						.fromTo(
-							letters,
-							desktop ? { "--stretch": "62%" } : { scaleX: 0.6 },
-							{ ...(desktop ? { "--stretch": width } : { scaleX: 1 }), duration: 1.3, stagger: 0.045, ease: "expo.inOut" },
-							0.15,
-						)
-						.from(all("column"), { scaleY: 0, duration: 1, stagger: 0.12, ease: "expo.inOut" }, 0.35)
-						.from(all("portrait"), { clipPath: "inset(100% 0% 0% 0%)", duration: 1.1, ease: "expo.inOut" }, 0.5);
+					// The opening plays once per visit. After that the name is simply there.
+					if (!document.documentElement.classList.contains("intro-seen")) {
+						gsap.set(all("intro"), { opacity: 1, animation: "none" });
+						document.documentElement.classList.add("intro-seen");
+						try {
+							sessionStorage.setItem("intro", "1");
+						} catch {
+							// Storage can be blocked. The opening then plays again on the next load.
+						}
+						// The finished width lives on the cell, which is never animated, so a re-run can't read a half-way value.
+						const width = (_: number, el: HTMLElement) =>
+							getComputedStyle(el.parentElement as HTMLElement).getPropertyValue("--full").trim();
+						const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
+						intro
+							.from(letters, { yPercent: 105, duration: 1.1, stagger: 0.045 })
+							// Changing the font width redraws the glyphs every frame. Phones scale the letters instead.
+							.fromTo(
+								letters,
+								desktop ? { "--stretch": "62%" } : { scaleX: 0.6 },
+								{ ...(desktop ? { "--stretch": width } : { scaleX: 1 }), duration: 1.3, stagger: 0.045, ease: "expo.inOut" },
+								0.15,
+							)
+							.from(all("column"), { scaleY: 0, duration: 1, stagger: 0.12, ease: "expo.inOut" }, 0.35)
+							.from(all("portrait"), { clipPath: "inset(100% 0% 0% 0%)", duration: 1.1, ease: "expo.inOut" }, 0.5);
+					}
 
 					// Leaving the hero: letters sink back behind their baselines at different speeds.
 					if (desktop) {

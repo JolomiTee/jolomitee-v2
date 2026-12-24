@@ -18,7 +18,7 @@ export default async function Hero() {
 			<h1 className="sr-only">Jolomi Taiwo</h1>
 			<NameRow row="first" className="lg:border-b lg:border-seam" />
 			<NameRow row="last" className="border-b border-rule">
-				<div data-portrait className="ms-auto h-full w-[calc(var(--col)*2)] overflow-hidden">
+				<div data-portrait data-intro className="ms-auto h-full w-[calc(var(--col)*2)] overflow-hidden">
 					<Image src={portrait} alt="" unoptimized loading="eager" placeholder="blur" className="h-full w-full object-cover" />
 				</div>
 			</NameRow>

@@ -167,7 +167,7 @@
 /* Hidden only while the entry animation is on its way. If scripts never
    arrive, the last keyframe shows the content anyway. */
 @media (prefers-reduced-motion: no-preference) {
-	.js [data-intro] {
+	.js:not(.intro-seen) [data-intro] {
 		opacity: 0;
 		animation: intro-failsafe 1ms linear 3s forwards;
 	}
