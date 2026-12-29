@@ -8,8 +8,8 @@ export const FEATURED_SLUGS = [
 	"zikorahms",
 	"distress-sales",
 	"marathona",
+	"capital-hub",
 	"question-box",
-	"afren-ai",
 	"rediscord",
 ];
 
