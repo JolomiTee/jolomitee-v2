@@ -5,11 +5,11 @@
 
 /** Order of the pinned section on the home page. */
 export const FEATURED_SLUGS = [
+	"zikorahms",
 	"afren-ai",
 	"distress-sales",
 	"marathona",
-	"onile",
-	"aquatic-system-conservation",
+	"question-box",
 	"rediscord",
 ];
 
