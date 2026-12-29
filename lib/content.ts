@@ -11,7 +11,6 @@ import {
 	LEGACY_EXPERIENCE,
 	SKILLS,
 	type SkillGroup,
-	STACK_TAGS,
 	TAG_NAMES,
 } from "./fallback-content";
 import { CONTACT } from "./site";
@@ -28,6 +27,7 @@ export interface Project {
 	image: string;
 	alt: string | null;
 	tags: Tag[];
+	/** The tags marked "This is a technology" in the studio. The rest describe the kind of project. */
 	stack: Tag[];
 	featured: boolean;
 	summary: string | null;
@@ -63,26 +63,31 @@ const projectFields = groq`
 	"link": project_link,
 	"image": image.asset._ref,
 	"alt": image.alt,
-	"tags": tags[]->{ "value": value.current, label },
+	"tags": tags[]->{ "value": value.current, label, "technology": is_technology },
 	featured,
 	order,
 	summary
 `;
 
+type RawTag = Tag & { technology: boolean | null };
+
 type RawProject = Omit<Project, "featured" | "stack" | "tags"> & {
-	tags: (Tag | null)[] | null;
+	tags: (RawTag | null)[] | null;
 	featured: boolean | null;
 	order: number | null;
 };
 
-const tidyTags = (tags: RawProject["tags"]): Tag[] =>
-	(tags ?? [])
-		.filter((t): t is Tag => Boolean(t?.value && t.label))
-		.map((t) => ({ value: t.value, label: TAG_NAMES[t.value] ?? t.label }));
+const tidyTag = ({ value, label }: RawTag): Tag => ({ value, label: TAG_NAMES[value] ?? label });
 
 function tidyProject<T extends RawProject>(raw: T) {
-	const tags = tidyTags(raw.tags);
-	return { ...raw, name: raw.name.trim(), tags, stack: tags.filter((t) => STACK_TAGS.has(t.value)), featured: Boolean(raw.featured) };
+	const tags = (raw.tags ?? []).filter((t): t is RawTag => Boolean(t?.value && t.label));
+	return {
+		...raw,
+		name: raw.name.trim(),
+		tags: tags.map(tidyTag),
+		stack: tags.filter((t) => t.technology).map(tidyTag),
+		featured: Boolean(raw.featured),
+	};
 }
 
 export const getProjects = cache(async (): Promise<Project[]> => {

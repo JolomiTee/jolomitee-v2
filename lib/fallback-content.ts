@@ -15,7 +15,7 @@ export const FEATURED_SLUGS = [
 
 export type ExperienceKind = "work" | "training" | "education";
 
-/** How the old, untyped experience entries are sorted, by slug. `null` leaves one out. */
+	/** How the old, untyped experience entries are sorted, by slug. `null` leaves one out. */
 export const LEGACY_EXPERIENCE: Record<string, { kind: ExperienceKind; name: string } | null> = {
 	"marathona-abirom-concept-limited": { kind: "work", name: "Marathona Abirom Concept" },
 	roxstein: { kind: "work", name: "Roxstein" },
@@ -87,11 +87,3 @@ export const TAG_NAMES: Record<string, string> = {
 	"resend-mail": "Resend",
 	"prisma-orm": "Prisma",
 };
-
-/** Tags that name a technology. The rest describe the kind of project. */
-export const STACK_TAGS = new Set([
-	"bootstrap", "clerk-auth", "cloudinary", "css", "express", "firebase", "framer-motion",
-	"javascript", "laravel", "material-ui", "mongodb", "nextjs", "nodejs", "payload-cms", "paystack",
-	"postgresql", "prisma-orm", "react", "resend-mail", "sanity-io", "shadcn-ui",
-	"socket-io", "stripe", "syncfusion", "tailwindcss", "tanstack-query", "tanstack-table", "typescript", "upstash", "vercel-ai-sdk", "zustand",
-]);
