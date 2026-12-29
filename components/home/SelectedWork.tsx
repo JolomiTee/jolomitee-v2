@@ -96,7 +96,7 @@ export default function SelectedWork({ projects, total }: { projects: WorkCard[]
 											onClick={() => show(i)}
 											aria-current={i === active ? "step" : undefined}
 											className={cn(
-												"flex items-center text-start text-[clamp(1.25rem,1.95cqw,1.75rem)] leading-10 tracking-tight whitespace-nowrap transition-colors duration-300",
+												"flex min-h-10 items-center text-start text-[clamp(1.25rem,1.95cqw,1.75rem)] leading-tight tracking-tight transition-colors duration-300",
 												i === active ? "font-bold text-fg" : "font-medium text-muted hover:text-fg",
 											)}
 										>
