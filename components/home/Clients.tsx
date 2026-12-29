@@ -6,6 +6,7 @@ const cell =
 
 export default async function Clients() {
 	const clients = await getClients();
+	if (!clients.length) return null;
 	return (
 		<section className="frame">
 			<div className="border-rule py-18 max-lg:border-t lg:py-24">

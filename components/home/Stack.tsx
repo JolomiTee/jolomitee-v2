@@ -8,7 +8,8 @@ export default async function Stack() {
 		{ key: "data", title: <T>State and data</T>, items: skills.data },
 		{ key: "backend", title: <T>Backend</T>, items: skills.backend },
 		{ key: "services", title: <T context="Third-party services used in projects">Services</T>, items: skills.services },
-	];
+	].filter((g) => g.items.length);
+	if (!groups.length) return null;
 	return (
 		<section className="frame">
 			<div className="border-rule py-18 max-lg:border-t lg:grid lg:grid-cols-12 lg:border-b lg:py-24">
