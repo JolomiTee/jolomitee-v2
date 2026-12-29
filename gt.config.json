@@ -1,5 +1,11 @@
 {
 	"framework": "next-app",
 	"defaultLocale": "en",
-	"locales": ["es", "zh", "fr", "ar", "de", "it", "en"]
+	"locales": ["en", "es", "fr", "de", "it", "ar", "zh"],
+	"enableSmartRouting": false,
+	"files": {
+		"gt": {
+			"output": "public/_gt/[locale].json"
+		}
+	}
 }

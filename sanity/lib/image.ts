@@ -1,11 +1,12 @@
-import createImageUrlBuilder from '@sanity/image-url'
-import { SanityImageSource } from "@sanity/image-url/lib/types/types";
+import { createImageUrlBuilder, type SanityImageSource } from "@sanity/image-url";
+import { dataset, projectId } from "../env";
 
-import { dataset, projectId } from '../env'
+const builder = createImageUrlBuilder({ projectId, dataset });
 
-// https://www.sanity.io/docs/image-url
-const builder = createImageUrlBuilder({ projectId, dataset })
+export const urlFor = (source: SanityImageSource) => builder.image(source);
 
-export const urlFor = (source: SanityImageSource) => {
-  return builder.image(source)
+/** Width and height are part of every Sanity asset id: image-<hash>-1366x768-png */
+export function imageSize(ref: string) {
+	const match = ref.match(/-(\d+)x(\d+)-/);
+	return match ? { width: Number(match[1]), height: Number(match[2]) } : { width: 1366, height: 768 };
 }
