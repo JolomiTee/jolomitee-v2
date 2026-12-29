@@ -1,4 +1,4 @@
-# JOLOMITEE-V2
+# JOLOMITEE-V3
 
 If you've read the original, you'd see that this portfolio was a was a React app initially, recreated from the former HTML, CSS and Javascript version, but this... This is the New One!
 
