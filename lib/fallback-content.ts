@@ -6,10 +6,10 @@
 /** Order of the pinned section on the home page. */
 export const FEATURED_SLUGS = [
 	"zikorahms",
-	"afren-ai",
 	"distress-sales",
 	"marathona",
 	"question-box",
+	"afren-ai",
 	"rediscord",
 ];
 
@@ -61,7 +61,7 @@ export const CLIENTS = [
 	{ name: "Netflash", link: "https://netflash.ch" },
 	{ name: "GeoAnalTech", link: "https://geoanaltech.org/" },
 	{ name: "Pro Bueno Afri", link: "https://www.probuenoafriltd.com/" },
-	{ name: "Marathona Abirom", link: "https://www.marathona.com" },
+	{ name: "Marathona Abirom", link: "https://www.marathonaa.com" },
 ];
 
 export type SkillGroup = "interface" | "data" | "backend" | "services";
