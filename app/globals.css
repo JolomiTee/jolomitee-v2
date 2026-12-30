@@ -204,6 +204,18 @@
 		aspect-ratio: auto;
 	}
 }
+/* Laptop screens: the browser's own bars leave little height, so the pinned version tightens up. */
+@media (min-width: 64rem) and (max-height: 44rem) {
+	[data-pinned="true"] .work-frame {
+		padding-block: 40px;
+	}
+	[data-pinned="true"] .work-stage {
+		height: calc(100svh - 80px);
+	}
+	[data-pinned="true"] .work-names {
+		gap: 0;
+	}
+}
 
 @media (prefers-reduced-motion: reduce) {
 	*,
