@@ -35,7 +35,7 @@ export default function SelectedWork({ projects, total }: { projects: WorkCard[]
 			if (!section || steps < 1) return;
 			const mm = gsap.matchMedia();
 			mm.add(
-				`${DESKTOP} and (min-height: 40rem) and ${MOTION_OK}`,
+				`${DESKTOP} and (min-height: 35rem) and ${MOTION_OK}`,
 				() => {
 					// Set here as well as in state, so the layout is right before anything is measured.
 					section.dataset.pinned = "true";
@@ -81,14 +81,14 @@ export default function SelectedWork({ projects, total }: { projects: WorkCard[]
 		// Pinning moves the section into a spacer. This wrapper stays put, so React always finds its siblings.
 		<div>
 		<section ref={root} aria-label={t`Selected work`} data-pinned={pinned}>
-			<div className="frame border-rule py-18 lg:border-b lg:py-20">
+			<div className="work-frame frame border-rule py-18 lg:border-b lg:py-20">
 				<div className="flex flex-col gap-7 lg:grid lg:grid-cols-12 lg:gap-0">
 					<div className="flex flex-col justify-between gap-10 border-seam bg-ground px-2 lg:col-span-4 lg:border-s lg:ps-3 lg:pe-6 lg:not-in-data-[pinned=true]:sticky lg:not-in-data-[pinned=true]:top-20 lg:not-in-data-[pinned=true]:self-start">
 						<h2 className="text-section font-bold">
 							<T>Selected work</T>
 						</h2>
 						{pinned && (
-							<ol className="flex flex-col gap-2.5">
+							<ol className="work-names flex flex-col gap-2.5">
 								{projects.map((p, i) => (
 									<li key={p.slug}>
 										<button
