@@ -3,16 +3,7 @@ import type { PortableTextBlock } from "@portabletext/react";
 import groq from "groq";
 import { cache } from "react";
 import { sanityFetch } from "@/sanity/lib/client";
-import {
-	CLIENTS,
-	EDUCATION,
-	type ExperienceKind,
-	FEATURED_SLUGS,
-	LEGACY_EXPERIENCE,
-	SKILLS,
-	type SkillGroup,
-	TAG_NAMES,
-} from "./fallback-content";
+import { FEATURED_SLUGS, TAG_NAMES } from "./fallback-content";
 import { CONTACT } from "./site";
 
 export interface Tag {
@@ -44,6 +35,8 @@ export interface ProjectDetail extends Project {
 	video: { url: string; description: string | null } | null;
 	gallery: { ref: string; alt: string | null; caption: string | null }[];
 }
+
+export type ExperienceKind = "work" | "training" | "education";
 
 export interface Experience {
 	id: string;
@@ -123,63 +116,44 @@ export const getProject = cache(async (slug: string): Promise<ProjectDetail | nu
 	return { ...tidyProject(raw), access: access === "live" && !raw.link ? "none" : access };
 });
 
-type RawExperience = Omit<Experience, "kind" | "name" | "current"> & {
-	slug: string;
-	company: string;
+type RawExperience = Omit<Experience, "kind" | "current"> & {
 	kind: ExperienceKind | null;
 	current: boolean | null;
 };
 
-const experienceFields = groq`
-	"id": _id,
-	"slug": slug.current,
-	company, kind, role,
-	"start": start_date,
-	"end": end_date,
-	"current": currently_working,
-	"description": pt::text(description),
-	"link": company_link
-`;
-
 export const getExperience = cache(async (): Promise<Experience[]> => {
-	const { current, legacy } = await sanityFetch<{ current: RawExperience[]; legacy: RawExperience[] }>(groq`{
-		"current": *[_type == "experience" && hidden != true] | order(start_date desc) { ${experienceFields} },
-		"legacy": *[_type == "frontend_experience"] | order(start_date desc) { ${experienceFields} }
-	}`);
-
-	const finish = (e: RawExperience, kind: ExperienceKind, name: string): Experience => ({
-		id: e.id,
-		kind,
-		name,
-		role: e.role,
-		start: e.start,
-		end: e.end,
+	const entries = await sanityFetch<RawExperience[]>(
+		groq`*[_type == "experience" && hidden != true] | order(start_date desc) {
+			"id": _id,
+			"name": company,
+			kind, role,
+			"start": start_date,
+			"end": end_date,
+			"current": currently_working,
+			"description": pt::text(description),
+			"link": company_link
+		}`,
+	);
+	return entries.map((e) => ({
+		...e,
+		kind: e.kind ?? "work",
 		current: Boolean(e.current) && !e.end,
 		description: e.description?.trim() || null,
-		link: e.link,
-	});
-
-	if (current.length) return current.map((e) => finish(e, e.kind ?? "work", e.company));
-
-	const mapped = legacy.flatMap((e) => {
-		const known = LEGACY_EXPERIENCE[e.slug];
-		return known ? [finish(e, known.kind, known.name)] : [];
-	});
-	return [...mapped, { ...EDUCATION, role: null, current: false, description: null, link: null }];
+	}));
 });
 
-export const getClients = cache(async () => {
-	const clients = await sanityFetch<{ name: string; link: string | null }[]>(
+export const getClients = cache(() =>
+	sanityFetch<{ name: string; link: string | null }[]>(
 		groq`*[_type == "client"] | order(coalesce(order, 999) asc, name asc) { name, link }`,
-	);
-	return clients.length ? clients : CLIENTS;
-});
+	),
+);
+
+export type SkillGroup = "interface" | "data" | "backend" | "services";
 
 export const getSkills = cache(async (): Promise<Record<SkillGroup, string[]>> => {
 	const skills = await sanityFetch<{ name: string; group: SkillGroup }[]>(
 		groq`*[_type == "skill"] | order(coalesce(order, 999) asc, name asc) { name, group }`,
 	);
-	if (!skills.length) return SKILLS;
 	const groups: Record<SkillGroup, string[]> = { interface: [], data: [], backend: [], services: [] };
 	for (const s of skills) groups[s.group]?.push(s.name);
 	return groups;
