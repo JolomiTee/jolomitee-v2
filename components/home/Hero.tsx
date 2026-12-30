@@ -18,29 +18,45 @@ export default async function Hero() {
 			<h1 className="sr-only">Jolomi Taiwo</h1>
 			<NameRow row="first" className="lg:border-b lg:border-seam" />
 			<NameRow row="last" className="border-b border-rule">
-				<div data-portrait data-intro className="ms-auto h-full w-[calc(var(--col)*2)] overflow-hidden">
-					<Image src={portrait} alt="" unoptimized loading="eager" placeholder="blur" className="h-full w-full object-cover" />
+				<div
+					data-portrait
+					data-intro
+					className="ms-auto h-full w-[calc(var(--col)*2)] overflow-hidden"
+				>
+					<Image
+						src={portrait}
+						alt=""
+						unoptimized
+						loading="eager"
+						placeholder="blur"
+						className="h-full w-full object-cover"
+					/>
 				</div>
 			</NameRow>
-			<div className="border-rule lg:grid lg:min-h-81 lg:grid-cols-12 lg:border-b">
+			<div className="border-rule lg:grid lg:min-h-72 lg:grid-cols-12 lg:border-b">
 				<div className="flex flex-col justify-between gap-5 bg-ground px-2 pt-8 pb-10 border-seam lg:col-span-6 lg:border-s lg:ps-3 lg:pe-12 lg:pb-7">
 					<p className="text-[1.875rem] leading-[1.15] font-medium tracking-tight lg:text-[2.5rem]">
 						{headline ?? (
 							<T>
-								Full-stack developer in Abuja. I turn designs into fast, careful web products with Next.js and TypeScript.
+								Full-stack developer in Abuja. I turn designs into fast,
+								careful web products with Next.js and TypeScript.
 							</T>
 						)}
 					</p>
 					<p className="text-muted">
 						{bio ?? (
 							<T>
-								Trained in backend engineering at AltSchool Africa, so I can follow a feature all the way to the database.
+								Also a Mobile Development and Cybersecurity
+								Enthusiast... <small>more on that soon</small>
 							</T>
 						)}
 					</p>
 				</div>
 				<div className="grid grid-cols-2 lg:contents">
-					<TransitionLink href="/resume" className={`${path} bg-ink text-chalk dark:bg-chalk dark:text-ink`}>
+					<TransitionLink
+						href="/resume"
+						className={`${path} bg-ink text-chalk dark:bg-chalk dark:text-ink`}
+					>
 						<strong className={pathTitle}>
 							<T>Hiring for a team?</T>
 						</strong>
